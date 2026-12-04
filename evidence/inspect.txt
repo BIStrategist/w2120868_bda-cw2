@@ -1,0 +1,43 @@
+FILE: data/raw/warehouse_iot_dataset.csv
+ROWS: 2500 | COLUMNS: 18
+
+COLUMN TYPES:
+ Timestamp                         str
+Warehouse_ID                      str
+Section_ID                        str
+Shelf_ID                          str
+Product_ID                        str
+RFID_Tag_ID                       str
+Current_Stock_Level             int64
+Stock_Capacity                  int64
+Temperature_C                 float64
+Humidity_%                    float64
+Order_ID                          str
+Order_Quantity                  int64
+Order_Fulfillment_Time_sec      int64
+Picking_Route_ID                  str
+Agent_ID                          str
+Transport_Delay_sec             int64
+Actual_Demand                   int64
+Target                          int64
+
+Target counts:
+ Target
+0    1702
+1     798
+
+Distinct Product_ID: 100
+Distinct Warehouse_ID: 3 ['W1', 'W2', 'W3']
+Distinct Section_ID: 20
+Order_ID unique per row? False
+RFID_Tag_ID unique per row? False
+Empty Product_ID rows: 0
+Zero Stock_Capacity rows: 0
+Unparseable timestamps: 0
+Time range: 2024-01-01 00:00:00 -> 2024-01-18 08:30:00
+
+Utilisation (stock/capacity) by Target:
+         count   mean    std    min    25%    50%    75%    max
+Target                                                         
+0       1702.0  0.594  0.243  0.069  0.422  0.586  0.758  1.307
+1        798.0  0.192  0.132  0.018  0.086  0.162  0.271  0.727

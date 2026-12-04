@@ -1,0 +1,14 @@
+pandas
+pyarrow
+python-dotenv
+azure-eventhub
+azure-storage-blob
+azure-identity
+azure-cosmos
+azure-ai-contentsafety
+openai
+jsonschema
+streamlit
+altair
+pytest
+ruff
