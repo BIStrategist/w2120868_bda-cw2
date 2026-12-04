@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CW2
+.env
+local.settings.json
+data/raw/*
+!data/raw/.gitkeep
+data/*.csv
+data/*.parquet
+.venv/
