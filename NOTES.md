@@ -9,3 +9,13 @@
 - Target vs utilisation: mean 0.19 (at-risk) vs 0.59 (stable), overlapping -> possible partial label leakage.
 - Some rows have stock > capacity (max utilisation 1.307) -> data-quality note.
 - Issue: Notepad "Formatted" mode broke README tables -> fixed via GitHub editor.
+
+## 2026-12-15 — Phase 1 session 1 (Bronze/Silver/Gold)
+- Storage account stw2120868bda (ADLS Gen2, hierarchical namespace ON, UAE North, LRS).
+- Containers: bronze, silver, gold, streaming-sink. Raw CSV uploaded to bronze/landing (235.11 KiB, matches local).
+- Databricks workspace dbw-w2120868-cw2: Hybrid type (Serverless blocks RDD API), Secure Cluster Connectivity = No (avoids always-on NAT gateway cost).
+- Cluster cw2-cluster: 18 LTS (Spark 4.1.0), single node Standard_D4ds_v4, Dedicated access mode, Photon OFF, auto-terminate 20 min.
+- Row counts: raw 2,500 | bronze 2,500 | silver 2,500 (0 rejected, 0 bad timestamps) | gold 300 (3 warehouses x 100 products).
+- Bronze keeps all native columns as strings + provenance columns; Silver casts types and adds Table 3 fields.
+- Gold note: most warehouse-product pairs have only 2-10 records -> at_risk_rate is noisy.
+- Issue: notebook saved in home folder -> %run ./00_config failed -> moved notebook into cw2 folder.
