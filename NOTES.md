@@ -19,3 +19,17 @@
 - Bronze keeps all native columns as strings + provenance columns; Silver casts types and adds Table 3 fields.
 - Gold note: most warehouse-product pairs have only 2-10 records -> at_risk_rate is noisy.
 - Issue: notebook saved in home folder -> %run ./00_config failed -> moved notebook into cw2 folder.
+
+## 2026-12-18 — Phase 1 sessions 2-3 (SCD2 + RDD vs Catalyst)
+- SCD2: Dim_ProductState built from Silver, 100 products (rule: latest event_timestamp, ties -> highest record_id).
+- Synthetic change batch (seed 42, change_ts 2024-01-19): 103 rows = 92 changed, 8 unchanged, 3 new (SYN-NEW-001..003).
+- MERGE result: 195 total | 103 current | 92 closed. Re-run gave same counts (idempotent).
+- DESCRIBE HISTORY: v0 WRITE, v1 MERGE (single atomic version), v2 OPTIMIZE (automatic compaction).
+- RDD vs DataFrame (low utilisation < 0.25, grouped by warehouse+section): both 60 groups.
+  Timings (3 runs): RDD 1.39/0.76/0.75 s, DataFrame 1.85/0.91/0.97 s -> overhead dominates at 2,500 rows.
+- RDD lineage: FileScan -> javaToPython -> PythonRDD (map) -> shuffle boundary -> ShuffledRDD -> PythonRDD (reduceByKey).
+- DataFrame final plan: *(1) Filter+Project+partial HashAggregate | Exchange hashpartitioning(200) | AQEShuffleRead coalesced | *(2) final HashAggregate.
+- Column pruning: ReadSchema = 3 data columns of ~35; PushedFilters = IsNotNull only (ratio on string columns not pushed).
+- Spark UI rows: 2,500 scanned -> 688 low-stock -> 60 after partial aggregation; stage 166 (3 tasks, shuffle write 4.8 KiB), stage 168 (1 task after AQE).
+- Issue: notebook state lost after 3 days -> re-run %run ./00_config first; Genie "quick fix" suggested wrong /mnt path -> rejected.
+- Phase 1 video clip recorded (82 s, silent; trim to ~40 s and add captions in final edit).
