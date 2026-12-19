@@ -1,0 +1,11 @@
+// Phase 2 evidence: unique windows vs evaluations, alerts, window-average risk (excludes manual test file)
+traces
+| where timestamp > ago(3h)
+| where message has "window_ok" or message has "LOW_CAPACITY_ALERT"
+| extend d = parse_json(message)
+| where tostring(d.blob) !has "test/"
+| summarize evaluations     = count(),
+            unique_windows  = dcount(strcat(tostring(d.category), "|", tostring(d.window_end))),
+            alerts          = countif(tostring(d.event) == "LOW_CAPACITY_ALERT"),
+            max_window_avg  = round(max(todouble(d.avg_metric_value)), 4),
+            mean_window_avg = round(avg(todouble(d.avg_metric_value)), 4)

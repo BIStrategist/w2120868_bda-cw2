@@ -45,3 +45,14 @@
 - Event Grid subscription evgs-streaming-sink: Blob Created only, subject filter /blobServices/default/containers/streaming-sink/, Web Hook to blobs extension.
 - Manual test file (2 windows: W1 0.82, W2 0.41) -> Event Grid matched 1 / delivered 1 -> function succeeded (123 ms):
   1 LOW_CAPACITY_ALERT (W1), 1 window_ok (W2), file_summary windows=2 alerts=1 bad_lines=0. Test file deleted afterwards.
+
+## 2026-12-19 — Phase 2 live run + teardown
+- Event Hubs evhns-w2120868-cw2 (Basic, 1 TU), hub warehouse-events (2 partitions), SAS policies send/listen (least privilege).
+- ASA asa-w2120868-cw2 (StandardV2, 1 SU): input alias warehouse-eventsh-input (fixed query that referenced eh-input), output sink -> streaming-sink {date}/{time}, JSON line separated.
+- Query test on 20 sample events: W3 6 ev avg 0.754, W1 8 ev 0.605, W2 6 ev 0.697.
+- Live run 10:28-10:34: producer 1,500 sent / 0 failed at ~10/s; Event Hubs incoming 1.52k; ASA running, no errors.
+- App Insights summary: 57 unique windows, 570 evaluations (~10x re-reads of appended blob), 0 alerts, max window avg 0.7325, mean 0.5395.
+- Finding: AVG over 10-s windows smooths out the ~27.5% at-risk readings -> threshold 0.75 rarely crossed; alert path proven by manual test file. Suggest MAX or share-of-alert-events.
+- Limitation: ASA appends to one blob; Event Grid fires per commit; function re-reads whole file -> duplicate evaluations. Fix: dedupe on (category, window_end) or process only new lines.
+- Teardown 10:54: Stream Analytics job and Event Hubs namespace deleted (screenshot p2_teardown). Function App, App Insights, storage kept (idle cost ~0).
+- Phase 2 video recorded (~5 min, to trim).
