@@ -33,7 +33,8 @@ def evaluate_window(window: dict, blob_name: str) -> dict:
     }
 
 
-@app.blob_trigger(arg_name="blob", path="streaming-sink/{name}", connection="SINK_CONN")
+@app.blob_trigger(arg_name="blob", path="streaming-sink/{name}", connection="SINK_CONN",
+                  source=func.BlobSource.EVENT_GRID)
 def validate_window(blob: func.InputStream):
     windows = alerts = bad = 0
     for line in blob.read().decode("utf-8").splitlines():
