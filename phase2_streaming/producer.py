@@ -17,6 +17,7 @@ from azure.eventhub.exceptions import EventHubError
 load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("producer")
+logging.getLogger("azure").setLevel(logging.WARNING)   # hide SDK connection chatter
 
 RATE = int(os.getenv("RATE", "10"))              # events per second (brief: 5-20)
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"       # 1 = print instead of sending
