@@ -33,3 +33,15 @@
 - Spark UI rows: 2,500 scanned -> 688 low-stock -> 60 after partial aggregation; stage 166 (3 tasks, shuffle write 4.8 KiB), stage 168 (1 task after AQE).
 - Issue: notebook state lost after 3 days -> re-run %run ./00_config first; Genie "quick fix" suggested wrong /mnt path -> rejected.
 - Phase 1 video clip recorded (82 s, silent; trim to ~40 s and add captions in final edit).
+
+## 2026-12-19 — Phase 2 setup (free parts)
+- producer.py written; dry run 50 events OK (7-field contract + original_timestamp, replay_start, origin labels).
+- Note: Spark case-insensitive withColumn merged native Product_ID into derived product_id (values unchanged).
+- Linux Consumption no longer offered for new Function Apps -> used Flex Consumption (Linux, Python 3.12, UAE North).
+- Flex requires Event Grid-based blob trigger: source=func.BlobSource.EVENT_GRID.
+- App Insights could not be auto-enabled -> created appi-w2120868-cw2 and linked via APPLICATIONINSIGHTS_CONNECTION_STRING.
+- App settings: SINK_CONN (data lake connection) + App Insights connection string.
+- Registered resource providers: Microsoft.EventGrid (needed for system topic), EventHub, StreamAnalytics (+ others for later phases).
+- Event Grid subscription evgs-streaming-sink: Blob Created only, subject filter /blobServices/default/containers/streaming-sink/, Web Hook to blobs extension.
+- Manual test file (2 windows: W1 0.82, W2 0.41) -> Event Grid matched 1 / delivered 1 -> function succeeded (123 ms):
+  1 LOW_CAPACITY_ALERT (W1), 1 window_ok (W2), file_summary windows=2 alerts=1 bad_lines=0. Test file deleted afterwards.
