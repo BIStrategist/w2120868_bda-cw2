@@ -1,0 +1,8 @@
+[setup] point-read target id=9f28599c4d12... product_id=P182; cross-partition threshold secondary_metric > 452 s (p90 of 1000 docs)
+
+operation                                           rows  RU median    RU min-max  ms median
+(a) point read (id + partition key)                    1        1.0       1.0-1.0      128.6
+(b) projected single-partition query                  13       3.13     3.13-3.13      121.5
+(c) cross-partition query on secondary_metric         99       5.48     5.48-5.48      225.3
+
+[saved] evidence/p3_ru_benchmark.json
