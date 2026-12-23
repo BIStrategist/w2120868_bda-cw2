@@ -1,0 +1,9 @@
+stock < demand           matches Target on 100.00% of 2500 rows
+stock <= demand          matches Target on 99.48% of 2500 rows
+stock/capacity < 0.25    matches Target on 85.28% of 2500 rows
+
+stock - demand by Target:
+          min   50%    max
+Target                    
+0         0.0  68.0  185.0
+1      -113.0 -35.5   -1.0
