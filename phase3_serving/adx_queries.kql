@@ -1,0 +1,38 @@
+// Phase 3.2 - Azure Data Explorer (free cluster w2120868-adx, Europe), database WarehouseAnalytics
+// Table WarehouseSilver: 2,500 Silver records ingested from ADLS silver/export_csv via read-only SAS URL.
+// Units: primary_metric = Current_Stock_Level (units); secondary_metric = Order_Fulfillment_Time_sec (seconds).
+
+// Ingestion check
+WarehouseSilver
+| summarize records = count(), products = dcount(product_id), warehouses = dcount(category),
+            first_event = min(event_timestamp), last_event = max(event_timestamp);
+
+// Q1: Aggregation - where + summarize + project + percentile()
+WarehouseSilver
+| where isnotempty(category) and isnotnull(primary_metric)
+| summarize records = count(),
+            p95_stock_units = percentile(primary_metric, 95),
+            mean_fulfilment_sec = round(avg(secondary_metric), 1)
+          by category
+| project warehouse = category, records, p95_stock_units, mean_fulfilment_sec
+| order by warehouse asc;
+
+// Q2: Search - has_any on the GENERATED summary_context (not native text)
+WarehouseSilver
+| where summary_context has_any ("at-risk", "risk")
+| summarize at_risk_text_matches = count(), of_which_target_1 = countif(target_label == 1)
+          by warehouse = category
+| order by warehouse asc;
+
+// Q2b: Term-index behaviour - whole terms (has) vs substring scan (contains)
+WarehouseSilver
+| summarize has_temp        = countif(summary_context has "temp"),
+            contains_temp   = countif(summary_context contains "temp"),
+            has_temperature = countif(summary_context has "temperature"),
+            has_risk        = countif(summary_context has "risk");
+
+// Q3: Time series - daily volume by warehouse on the ORIGINAL source Timestamp (not replay time)
+WarehouseSilver
+| summarize records = count() by day = bin(event_timestamp, 1d), category
+| order by day asc, category asc
+| render columnchart with (kind=stacked, title="Daily record volume by warehouse (original Timestamp, 2024)", xtitle="Day (UTC)", ytitle="Records")
