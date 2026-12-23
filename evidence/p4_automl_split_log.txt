@@ -1,0 +1,11 @@
+[train] rows=1750 2024-01-01 00:00:00 -> 2024-01-13 03:30:00 classes={'0': 1191, '1': 559, 'positive_rate': 0.3194}
+[valid] rows=375 2024-01-13 03:40:00 -> 2024-01-15 18:00:00 classes={'0': 260, '1': 115, 'positive_rate': 0.3067}
+[test] rows=375 2024-01-15 18:10:00 -> 2024-01-18 08:30:00 classes={'0': 251, '1': 124, 'positive_rate': 0.3307}
+
+[leakage check] stock/capacity by Target:
+          mean    min    50%    max
+Target                            
+0       0.594  0.069  0.586  1.307
+1       0.192  0.018  0.162  0.727
+
+[saved] data/automl/{train,valid,test}.csv and evidence/p4_automl_split.json

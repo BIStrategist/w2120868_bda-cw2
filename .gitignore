@@ -230,3 +230,7 @@ data/raw/*
 data/*.csv
 data/*.parquet
 .venv/
+
+data/automl/
+
+data/automl/
