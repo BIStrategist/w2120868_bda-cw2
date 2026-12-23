@@ -1,0 +1,16 @@
+[source] data/silver_export.csv: selected 1000 docs (earliest by event_timestamp)
+[source] time range 2024-01-01 00:00:00+00:00 -> 2024-01-07 22:30:00+00:00
+[skew] {"key": "product_id", "distinct_values": 100, "min_docs_per_value": 2, "max_docs_per_value": 16, "mean_docs_per_value": 10.0, "largest_value": "P101", "largest_value_share_pct": 1.6}
+[skew] {"key": "category", "distinct_values": 3, "min_docs_per_value": 303, "max_docs_per_value": 361, "mean_docs_per_value": 333.33, "largest_value": "W2", "largest_value_share_pct": 36.1}
+[cosmos] database=warehouse_db container=products partition_key=/product_id (serverless: no throughput set)
+[upsert] 100/1000 cumulative_RU=1086.00
+[upsert] 200/1000 cumulative_RU=2172.00
+[upsert] 300/1000 cumulative_RU=3258.00
+[upsert] 400/1000 cumulative_RU=4344.00
+[upsert] 500/1000 cumulative_RU=5430.00
+[upsert] 600/1000 cumulative_RU=6516.00
+[upsert] 700/1000 cumulative_RU=7602.00
+[upsert] 800/1000 cumulative_RU=8688.00
+[upsert] 900/1000 cumulative_RU=9774.00
+[upsert] 1000/1000 cumulative_RU=10860.00
+[done] upserted=1000 failed=0 total_RU=10860.00 avg_RU_per_doc=10.86 elapsed_s=108.9
