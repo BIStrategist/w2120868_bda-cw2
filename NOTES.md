@@ -56,3 +56,21 @@
 - Limitation: ASA appends to one blob; Event Grid fires per commit; function re-reads whole file -> duplicate evaluations. Fix: dedupe on (category, window_end) or process only new lines.
 - Teardown 10:54: Stream Analytics job and Event Hubs namespace deleted (screenshot p2_teardown). Function App, App Insights, storage kept (idle cost ~0).
 - Phase 2 video recorded (~5 min, to trim).
+
+## 2026-12-23 - Phase 3 (Serving, ADX, Dashboard)
+- Cosmos DB for NoSQL, Serverless: cosmos-w2120868-cw2 in Indonesia Central. UAE North and East Asia were not
+  offered for Cosmos DB under the Azure for Students allowed-regions policy
+  (allowed: eastasia, austriaeast, uaenorth, malaysiawest, indonesiacentral).
+- warehouse_db/products, partition key /product_id. Loaded 1,000 earliest Silver records (by event_timestamp):
+  1000 upserted, 0 failed, 10,860 RU total (10.86 RU/doc), 108.9 s.
+- Skew: product_id 100 values, 2-16 docs each (largest 1.6%); category 3 values, 303-361 docs (largest W2 36.1%).
+- RU benchmark (median of 5 after warm-up): point read 1.00 RU / 128.6 ms; single-partition projected query
+  (P182, 13 rows) 3.13 RU / 121.5 ms; cross-partition query secondary_metric > 452 s (p90, 99 rows) 5.48 RU / 225.3 ms.
+  Small RU gap because ~1 MB of data sits in one physical partition; ~120 ms of latency is network (LK -> ID).
+- ADX free cluster w2120868-adx (North Europe), DB WarehouseAnalytics, table WarehouseSilver ingested from
+  ADLS silver/export_csv via read-only SAS URL: 2,500 records, 100 products, 3 warehouses, 2024-01-01 -> 2024-01-18 08:30.
+- KQL: Q1 p95 stock 191.5/187/189 units, mean fulfilment 258.4/258.5/259.6 s (W1/W2/W3); Q2 has_any at-risk = 798
+  (= Target 1 count); Q2b has "temp" = 0 vs contains "temp" = 2500; Q3 daily bins 144/day, 18 Jan partial (52).
+- Streamlit app.py: live Cosmos read (35.03 RU, 1,000 rows), @st.cache_data(ttl=600) - filter change kept the same
+  RU figure (no re-query); Parquet snapshot fallback. Normal median stock/capacity ~57% vs at-risk ~15%.
+- Cost: Cosmos serverless and ADX free cluster have no hourly charge; left running for the demo.
