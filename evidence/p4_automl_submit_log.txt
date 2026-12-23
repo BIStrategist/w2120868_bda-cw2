@@ -1,0 +1,3 @@
+[submitted] job name : strong_soursop_jl754tm8lp
+[submitted] status   : JobStatus.NOT_STARTED
+[submitted] studio   : https://ml.azure.com/runs/strong_soursop_jl754tm8lp?wsid=/subscriptions/0a414fdc-9f32-4616-9d59-97a9aea18675/resourcegroups/w2120868_rg_bda_cw2/workspaces/aml-w2120868-cw2&tid=bb3c97ff-11b5-4b37-92cf-1897b2d8766b
