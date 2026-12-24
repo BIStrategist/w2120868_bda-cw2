@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T03:58:33+00:00",
+  "generated_at_utc": "2026-12-24T05:06:53+00:00",
   "model_deployment": "gpt-4.1-mini",
   "prompt_file": "system_prompt.txt",
   "group": "warehouse W2",
@@ -11,15 +11,15 @@
     "schema_and_grounding_passed": true,
     "problems": []
   },
-  "total_tokens": 2116,
+  "total_tokens": 2118,
   "summary": {
     "group": "warehouse W2",
     "key_findings": [
       "Half of the records (5 out of 10) are at-risk due to stock being below actual demand.",
       "The mean stock units across records is 75.4, with a minimum stock of 5 units.",
       "Average stock occupies 35.7% of the mean capacity of 217.7 units.",
-      "Mean temperature is 22.99\u00b0C, with a maximum recorded temperature of 26.81\u00b0C.",
-      "Mean transport delay is 69 seconds, with a maximum delay of 110 seconds."
+      "Temperature ranges from 18.88\u00b0C to a maximum of 26.81\u00b0C, with a mean of 22.99\u00b0C.",
+      "Transport delays average 69 seconds, peaking at 110 seconds."
     ],
     "evidence_fields": [
       {
@@ -73,6 +73,6 @@
         "value": 110.0
       }
     ],
-    "recommended_action": "Investigate and prioritize replenishment for at-risk products to meet actual demand and reduce stock shortages."
+    "recommended_action": "Prioritize replenishment for at-risk products to meet actual demand and reduce stock shortages."
   }
 }
