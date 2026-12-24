@@ -1,0 +1,80 @@
+{
+  "generated_at_utc": "2026-12-24T03:58:33+00:00",
+  "model_deployment": "gpt-4.1-mini",
+  "prompt_file": "system_prompt.txt",
+  "group": "warehouse W2",
+  "record_window": [
+    "2024-01-18 04:30",
+    "2024-01-18 07:30"
+  ],
+  "validation": {
+    "schema_and_grounding_passed": true,
+    "problems": []
+  },
+  "total_tokens": 2116,
+  "summary": {
+    "group": "warehouse W2",
+    "key_findings": [
+      "Half of the records (5 out of 10) are at-risk due to stock being below actual demand.",
+      "The mean stock units across records is 75.4, with a minimum stock of 5 units.",
+      "Average stock occupies 35.7% of the mean capacity of 217.7 units.",
+      "Mean temperature is 22.99\u00b0C, with a maximum recorded temperature of 26.81\u00b0C.",
+      "Mean transport delay is 69 seconds, with a maximum delay of 110 seconds."
+    ],
+    "evidence_fields": [
+      {
+        "record_ref": "AGG",
+        "field": "at_risk_count",
+        "value": 5
+      },
+      {
+        "record_ref": "AGG",
+        "field": "record_count",
+        "value": 10
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_stock_units",
+        "value": 75.4
+      },
+      {
+        "record_ref": "AGG",
+        "field": "min_stock_units",
+        "value": 5
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_stock_to_capacity_pct",
+        "value": 35.7
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_capacity_units",
+        "value": 217.7
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_temperature_c",
+        "value": 22.99
+      },
+      {
+        "record_ref": "AGG",
+        "field": "max_temperature_c",
+        "value": 26.81
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_transport_delay_sec",
+        "value": 69.0
+      },
+      {
+        "record_ref": "AGG",
+        "field": "max_transport_delay_sec",
+        "value": 110.0
+      }
+    ],
+    "recommended_action": "Investigate and prioritize replenishment for at-risk products to meet actual demand and reduce stock shortages."
+  }
+}
+
+[saved] evidence\p4_llm_summary_warehouse_W2.json

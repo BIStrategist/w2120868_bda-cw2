@@ -1,0 +1,118 @@
+{
+  "generated_at_utc": "2026-12-24T04:00:27+00:00",
+  "model_deployment": "gpt-4.1-mini",
+  "prompt_file": "system_prompt.txt",
+  "group": "product P140",
+  "record_window": [
+    "2024-01-09 05:20",
+    "2024-01-18 06:10"
+  ],
+  "validation": {
+    "schema_and_grounding_passed": true,
+    "problems": []
+  },
+  "total_tokens": 2361,
+  "summary": {
+    "group": "product P140",
+    "key_findings": [
+      "There were 10 records for product P140 between 2024-01-09 05:20 and 2024-01-18 06:10.",
+      "Two records were at-risk due to stock being below actual demand, representing 20% of the records.",
+      "The mean stock was 107.8 units with a minimum stock of 15 units, while mean actual demand was 75.3 units.",
+      "Mean stock to capacity ratio was 49.5%, with mean capacity at 229.2 units.",
+      "Temperature ranged from 19.21\u00b0C to 27.57\u00b0C, and transport delays averaged 72.4 seconds with a maximum of 109 seconds."
+    ],
+    "evidence_fields": [
+      {
+        "record_ref": "AGG",
+        "field": "record_count",
+        "value": 10
+      },
+      {
+        "record_ref": "AGG",
+        "field": "time_from",
+        "value": "2024-01-09 05:20"
+      },
+      {
+        "record_ref": "AGG",
+        "field": "time_to",
+        "value": "2024-01-18 06:10"
+      },
+      {
+        "record_ref": "AGG",
+        "field": "at_risk_count",
+        "value": 2
+      },
+      {
+        "record_ref": "AGG",
+        "field": "at_risk_share_pct",
+        "value": 20.0
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_stock_units",
+        "value": 107.8
+      },
+      {
+        "record_ref": "AGG",
+        "field": "min_stock_units",
+        "value": 15
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_actual_demand_units",
+        "value": 75.3
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_capacity_units",
+        "value": 229.2
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_stock_to_capacity_pct",
+        "value": 49.5
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_temperature_c",
+        "value": 23.07
+      },
+      {
+        "record_ref": "AGG",
+        "field": "max_temperature_c",
+        "value": 27.57
+      },
+      {
+        "record_ref": "AGG",
+        "field": "mean_transport_delay_sec",
+        "value": 72.4
+      },
+      {
+        "record_ref": "AGG",
+        "field": "max_transport_delay_sec",
+        "value": 109.0
+      },
+      {
+        "record_ref": "R4",
+        "field": "status",
+        "value": "at-risk"
+      },
+      {
+        "record_ref": "R9",
+        "field": "status",
+        "value": "at-risk"
+      },
+      {
+        "record_ref": "R9",
+        "field": "stock_units",
+        "value": 15
+      },
+      {
+        "record_ref": "R9",
+        "field": "actual_demand_units",
+        "value": 101
+      }
+    ],
+    "recommended_action": "Increase stock levels in warehouses and sections identified as at-risk to meet or exceed actual demand and reduce risk of stockouts."
+  }
+}
