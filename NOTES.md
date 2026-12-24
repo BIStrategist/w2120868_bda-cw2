@@ -94,3 +94,8 @@
   A1 Hate 4, A2b Violence 6, A3 Sexual 2, A4 SelfHarm 4 blocked, Prompt Shields jailbreak detected.
   A2 (calm violent-intent request) scored 0 -> documented false negative -> defence in depth.
 - CI: evaluate.yml (ruff pinned rules + 21 offline pytest tests). Green on main; demo branch disabling G2 went red.
+- AutoML run 2 (ablation, submit_automl_no_demand.py, job helpful_pepper_28nvsm7qkp): same split/settings without
+  Actual_Demand (9 features). Guardrails passed. Champion VotingEnsemble AUC_weighted 0.9587, accuracy 0.901,
+  F1 0.902 (validation); LogisticRegression 0.950. Feature importance: Current_Stock_Level ~1.15, all others ~0
+  (Stock_Capacity last). Conclusion: run 1's 0.9999 was leakage; realistic early-warning ~0.96 AUC from stock alone;
+  sensors add no signal for this label; next step would be a demand forecast instead of Actual_Demand.
