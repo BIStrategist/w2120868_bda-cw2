@@ -234,3 +234,5 @@ data/*.parquet
 data/automl/
 
 data/automl/
+
+data/automl_nodemand/

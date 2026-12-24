@@ -1,0 +1,8 @@
+[data] data\automl_nodemand\train: 1750 rows, 9 features (no Actual_Demand)
+[data] data\automl_nodemand\valid: 375 rows, 9 features (no Actual_Demand)
+[data] data\automl_nodemand\test: 375 rows, 9 features (no Actual_Demand)
+[asset] registered warehouse-nd-train:1
+[asset] registered warehouse-nd-valid:1
+[asset] registered warehouse-nd-test:1
+[submitted] job name : helpful_pepper_28nvsm7qkp
+[submitted] studio   : https://ml.azure.com/runs/helpful_pepper_28nvsm7qkp?wsid=/subscriptions/0a414fdc-9f32-4616-9d59-97a9aea18675/resourcegroups/w2120868_rg_bda_cw2/workspaces/aml-w2120868-cw2&tid=bb3c97ff-11b5-4b37-92cf-1897b2d8766b
