@@ -74,3 +74,23 @@
 - Streamlit app.py: live Cosmos read (35.03 RU, 1,000 rows), @st.cache_data(ttl=600) - filter change kept the same
   RU figure (no re-query); Parquet snapshot fallback. Normal median stock/capacity ~57% vs at-risk ~15%.
 - Cost: Cosmos serverless and ADX free cluster have no hourly charge; left running for the demo.
+
+## 2026-12-23/24 - Phase 4 (AutoML, LLM, Content Safety, CI)
+- AutoML (Azure ML aml-w2120868-cw2, UAE North, cpu-cluster-cw2 DS3_v2 min 0/max 1): classification on native Target,
+  10 brief features, chronological 70/15/15 split (1750/375/375; at-risk 31.9/30.7/33.1%), 15-min cap.
+  Studio wizard Next button stayed disabled -> submitted via SDK v2 (submit_automl.py). Ran 16m31s (~$0.08).
+  Guardrails passed (class balance, missing values, cardinality). Champion VotingEnsemble AUC_weighted 0.9999;
+  validation acc/F1 0.989 (CM 259/1/3/112); test acc/F1 0.992. LogisticRegression alone 0.9997.
+  Feature importance: Current_Stock_Level, Actual_Demand dominate. label_rule_check.py: Target == (stock < demand)
+  on 100.00% of 2,500 rows -> label is a deterministic rule; Actual_Demand is post-outcome leakage.
+  (stock/capacity < 0.25 only 85.28% - corrects the Phase 1 assumption.)
+- LLM: Foundry project proj-w2120868-cw2 (UAE North). gpt-5-mini and gpt-5-nano: insufficient quota (Global Standard);
+  Data Zone Standard unsupported in UAE North; only UAE North of the 5 allowed regions offers gpt-5-mini.
+  GitHub Models retired 30 Jul 2026 (endpoint returns placeholder "OK"). Deployed gpt-4.1-mini (Global Standard, legacy).
+  Playground: ungrounded answer generic/off-topic; grounded answer correct with [R1] citation.
+- llm_inference.py: 10 most recent native records + Python aggregates, versioned prompt, JSON mode, temp 0,
+  schema + grounding rules G1-G3 with one corrective retry. W2 and P140 both passed first time (W2: 2,116 tokens).
+- Content Safety (Foundry resource, API 2024-09-01, block at severity >= 2): 4 benign allowed (no false positives),
+  A1 Hate 4, A2b Violence 6, A3 Sexual 2, A4 SelfHarm 4 blocked, Prompt Shields jailbreak detected.
+  A2 (calm violent-intent request) scored 0 -> documented false negative -> defence in depth.
+- CI: evaluate.yml (ruff pinned rules + 21 offline pytest tests). Green on main; demo branch disabling G2 went red.
