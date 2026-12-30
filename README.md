@@ -5,7 +5,7 @@
 | Student ID | w2120868 |
 | Last digit (D0) | 8 |
 | Allocated track | EVEN — Warehouse IoT & Multi-Source Operations |
-| Video demonstration | (unlisted link added after final edit) |
+| Video demonstration | https://drive.google.com/file/d/1J0jgPRSMLwMlpUwROYmsB2I_ozgdRF94/view?usp=sharing |
 
 ## Dataset (Kaggle source)
 
@@ -189,11 +189,11 @@ notebook holds the storage key in the workspace only; the committed `00_config.p
 | Tests | `ruff check .` and `pytest -v` (the same checks GitHub Actions runs) |
 
 ## Cost control (FinOps)
-- $100 subscription budget with alerts at 20 / 50 / 75%; total spend through Phase 4 is a few dollars.
+- $100 subscription budget with alerts at 20 / 50 / 75%. Total spend 1–28 December 2026: USD 2.47 (about 2.5% of the budget), of which USD 1.80 was Phase 1; see `evidence/cost_by_service.csv`.
 - Hourly services (Event Hubs, Stream Analytics) were created, used and deleted within one session.
 - Databricks cluster auto-terminates after 20 minutes; the Azure ML cluster scales to 0 nodes after 120 s.
 - Cosmos DB Serverless, the ADX free cluster, the Flex Function App and the gpt-4.1-mini deployment have no idle hourly charge.
 - The whole resource group is deleted after assessment.
 
 ## Video demonstration
-(Unlisted link added after the final edit — see also the table at the top.)
+https://drive.google.com/file/d/1J0jgPRSMLwMlpUwROYmsB2I_ozgdRF94/view?usp=sharing
