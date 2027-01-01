@@ -5,7 +5,7 @@
 | Student ID | w2120868 |
 | Last digit (D0) | 8 |
 | Allocated track | EVEN — Warehouse IoT & Multi-Source Operations |
-| Video demonstration | https://drive.google.com/file/d/1J0jgPRSMLwMlpUwROYmsB2I_ozgdRF94/view?usp=sharing |
+| Video demonstration | https://universityofwestminster-my.sharepoint.com/:v:/r/personal/w2120868_westminster_ac_uk/_layouts/15/stream.aspx?id=%2Fpersonal%2Fw2120868_westminster_ac_uk%2FDocuments%2FBDA_CW2_demo_w2120868.mp4&share=cQp7nX-1ZKTLSYUigQhX_1C6EgUDYMW5chDq_x_Iek8NLfoMCw |
 
 ## Dataset (Kaggle source)
 
@@ -130,6 +130,7 @@ Source: `data/silver_export.csv`. Live run: 19 Dec 2026, 1,500 events sent, 0 fa
 | `event_timestamp` | **Replay time** (UTC, now) — used by `TIMESTAMP BY` in Stream Analytics |
 | `original_timestamp`, `replay_start`, `origin` | Provenance: the original 2024 timestamp is kept alongside the replay time |
 
+- Event order: rows are replayed in original `Timestamp` order (ties by `record_id`). A product_id that appears in several rows produces one event per row. `event_id` = uuid5(`record_id`), so a re-run produces identical IDs and duplicates can be dropped downstream by `event_id`.
 - Stream Analytics: 10-second tumbling windows per `category` → JSON lines in `streaming-sink/YYYY/MM/DD/HH/`.
 - Function `validate_window`: flags a window as `LOW_CAPACITY_ALERT` when its average risk > **0.75**
   (a coursework threshold, not an operational standard) and logs structured telemetry to Application Insights.
@@ -196,4 +197,4 @@ notebook holds the storage key in the workspace only; the committed `00_config.p
 - The whole resource group is deleted after assessment.
 
 ## Video demonstration
-https://drive.google.com/file/d/1J0jgPRSMLwMlpUwROYmsB2I_ozgdRF94/view?usp=sharing
+https://universityofwestminster-my.sharepoint.com/:v:/r/personal/w2120868_westminster_ac_uk/_layouts/15/stream.aspx?id=%2Fpersonal%2Fw2120868_westminster_ac_uk%2FDocuments%2FBDA_CW2_demo_w2120868.mp4&share=cQp7nX-1ZKTLSYUigQhX_1C6EgUDYMW5chDq_x_Iek8NLfoMCw
